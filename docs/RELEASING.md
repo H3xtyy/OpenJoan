@@ -14,7 +14,9 @@ game file can reach it.
 ## Building the archives
 
 With GitHub Actions available (public repository), pushing the tag runs `.github/workflows/release.yml`: Linux in the
-manylinux_2_28 container, Windows with MSVC, the archives and the Linux AppImage on a **draft** release. Check the draft, then publish it by hand.
+manylinux_2_28 container, Windows with MSVC, the archives and the Linux AppImage on a **draft** release. If a tag's run fails for a reason outside the tagged code
+(a runner change), fix the workflow on `main` and build the same tag again by hand:
+`gh workflow run release.yml --ref main -f tag=vX.Y.Z`. Check the draft, then publish it by hand.
 
 While CI cannot run (private repository, ), build on the development
 host. The Windows archive is then the llvm-mingw cross-build:
