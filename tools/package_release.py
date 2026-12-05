@@ -159,8 +159,9 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'dist'))
     ap.add_argument('--appimage', action='store_true', help='Linux: also write an AppImage')
     ap.add_argument('--max-glibc', default='', help='Linux: refuse files that need a newer glibc than this (2.28)')
+    ap.add_argument('--debug', action='store_true', help='pack a debug-flavour build (for testers: logs, record / replay)')
     a = ap.parse_args()
-    if cache_value(a.build, 'JOAN_RELEASE') != 'ON':
+    if not a.debug and cache_value(a.build, 'JOAN_RELEASE') != 'ON':
         sys.exit('%s is not a release-flavour build (JOAN_RELEASE=ON)' % a.build)
     src = os.path.join(a.build, 'src')
     windows = os.path.exists(os.path.join(src, 'openjoan.exe'))

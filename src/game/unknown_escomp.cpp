@@ -485,7 +485,7 @@ struct H {
             }
             case 17: {  // 0x00649e10
                 void* const c1 = child(7);
-                const u32 v2 = ival(c1);
+                const char* const v2 = static_cast<const char*>(jo::as_script_node(c1)->value);  // the next item's name
                 void* const c3 = child(6);
                 const u32 v4 = ival(c3);
                 void* const c5 = child(5);
@@ -497,8 +497,8 @@ struct H {
                 void* const c11 = child(2);
                 const char* const v12 = static_cast<const char*>(jo::as_script_node(c11)->value);
                 void* const c13 = child(1);
-                const u32 v14 = ival(c13);
-                const u32 r15 = joan::orig::arg::as<u32>(joan::orig::spawn_named(joan::orig::arg::u32(v14), joan::orig::arg::str(v12), joan::orig::arg::u32(v10), joan::orig::arg::u32(v8), joan::orig::arg::u32(v6), joan::orig::arg::i32(v4), joan::orig::arg::u32(v2)));  // 0x00651c90
+                const char* const v14 = static_cast<const char*>(jo::as_script_node(c13)->value);  // the item kind's name
+                const u32 r15 = joan::orig::arg::as<u32>(joan::orig::spawn_named(joan::orig::arg::str(v14), joan::orig::arg::str(v12), joan::orig::arg::u32(v10), joan::orig::arg::u32(v8), joan::orig::arg::u32(v6), joan::orig::arg::i32(v4), joan::orig::arg::str(v2)));  // 0x00651c90
                 set_value(r15);
                 return r15;
             }

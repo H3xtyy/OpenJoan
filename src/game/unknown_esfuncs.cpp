@@ -1734,8 +1734,10 @@ static_assert(sizeof(Vec3) == 12, "Vec3");
 JOAN_COUNTER(c_spawn_named, "spawn_named");
 
 // 0x00651c90
-std::uint32_t JOAN_CDECL spawn_named(std::uint32_t kind, const char* name, std::uint32_t x, std::uint32_t y, std::uint32_t z,
-                                  std::int32_t angle, std::uint32_t next) {
+// `kind` and `next` are names (the item kind, the random list or item kind that follows): pointers, which the original
+// passed as 32-bit script values.
+std::uint32_t JOAN_CDECL spawn_named(const char* kind, const char* name, std::uint32_t x, std::uint32_t y, std::uint32_t z,
+                                  std::int32_t angle, const char* next) {
     c_spawn_named.hit();
     const std::uint32_t h = joan::orig::arg::as<std::uint32_t>(joan::orig::as_name_table(obj(d::g_item_res))->find_4a36c0(joan::orig::arg::str(kind)));  // 0x004a36c0
     const std::uint32_t id = joan::orig::arg::as<std::uint32_t>(joan::orig::as_units(obj(d::g_items))->create_49ea90(joan::orig::arg::u32(h)));  // 0x0049ea90
@@ -6454,7 +6456,7 @@ auto joan::orig::units::call_503680_6519d0(std::int32_t a0, const char* a1, std:
 auto joan::orig::script::call_4a36c0(const char* a0) -> std::int32_t { return joan::bind::conv<std::int32_t>(joan::bind::free<&::game_b94_06::call_4a36c0>(a0)); }  // 0x651a30
 auto joan::orig::script_651a60(const char* a0) -> std::uint32_t { return joan::bind::conv<std::uint32_t>(joan::bind::free<&::game_b101_13::script_651a60>(a0)); }  // 0x651a60
 auto joan::orig::script_attach(const char* a0, const char* a1) -> std::uint32_t { return joan::bind::conv<std::uint32_t>(joan::bind::free<&::game_b95_06::script_attach>(a0, a1)); }  // 0x651ad0
-auto joan::orig::spawn_named(std::uint32_t a0, const char* a1, std::uint32_t a2, std::uint32_t a3, std::uint32_t a4, std::int32_t a5, std::uint32_t a6) -> std::uint32_t { return joan::bind::conv<std::uint32_t>(joan::bind::free<&::game_b97_06::spawn_named>(a0, a1, a2, a3, a4, a5, a6)); }  // 0x651c90
+auto joan::orig::spawn_named(const char* a0, const char* a1, std::uint32_t a2, std::uint32_t a3, std::uint32_t a4, std::int32_t a5, const char* a6) -> std::uint32_t { return joan::bind::conv<std::uint32_t>(joan::bind::free<&::game_b97_06::spawn_named>(a0, a1, a2, a3, a4, a5, a6)); }  // 0x651c90
 auto joan::orig::script_a460a0_49f370(std::int16_t a0) -> std::int32_t { return joan::bind::conv<std::int32_t>(joan::bind::free<&::game_b100_12::script_a460a0_49f370>(a0)); }  // 0x651e70
 auto joan::orig::script_remove_objects(const char* a0) -> std::int32_t { return joan::bind::conv<std::int32_t>(joan::bind::free<&::game_b99_08::script_remove_objects>(a0)); }  // 0x651ea0
 auto joan::orig::script_object_set_heading(std::int16_t a0, std::int32_t a1) -> std::int32_t { return joan::bind::conv<std::int32_t>(joan::bind::free<&::game_b97_07::script_object_set_heading>(a0, a1)); }  // 0x651fa0
