@@ -388,7 +388,7 @@ std::int32_t state_same(void* a0, void* a1);
 /// 0x0041a900 state_differs
 std::int32_t state_differs(void* a0, void* a1);
 /// 0x00651c90 spawn_named
-std::uint32_t spawn_named(std::uint32_t a0, const char* a1, std::uint32_t a2, std::uint32_t a3, std::uint32_t a4, std::int32_t a5, std::uint32_t a6);
+std::uint32_t spawn_named(const char* a0, const char* a1, std::uint32_t a2, std::uint32_t a3, std::uint32_t a4, std::int32_t a5, const char* a6);
 /// 0x004945c0 spawn_effect_kind
 template <class T1, class T2>
 inline std::uint32_t spawn_effect_kind(void* a0, T1 a1, T2 a2, std::uint32_t a3) { return ::joan::call::cdecl_call<std::uint32_t>(::joan::fn::spawn_effect_kind, a0, a1, a2, a3); }

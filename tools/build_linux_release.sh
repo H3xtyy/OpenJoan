@@ -8,8 +8,9 @@
 # player's system when present (X11 or Wayland, OpenGL, ALSA / PulseAudio / PipeWire, udev). Nothing needs systemd.
 # Output: dist/openjoan-<version>-linux-x64.tar.gz and dist/OpenJoan-<version>-x86_64.AppImage (tools/package_release.py).
 set -euo pipefail
-version=${1:?usage: build_linux_release.sh <version> [jobs]}
+version=${1:?usage: build_linux_release.sh <version> [jobs] [debug]}
 jobs=${2:-$(nproc)}
+flavour=${3:-release}  # debug: the debug flavour (openjoan.log, record / replay) for testers, as <version>-debug
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=${JOAN_RELEASE_WORK:-/tmp/openjoan-release}
 mkdir -p "$work"
@@ -41,9 +42,13 @@ if [ ! -f "$work/ffmpeg/lib/libavformat.so" ]; then
     "$root/tools/build_ffmpeg_linux.sh" "$work/ffmpeg-src" "$work/ffmpeg" "$jobs"
 fi
 
+preset=linux-x64-release; pack=()
 build=${JOAN_RELEASE_BUILD:-build/linux-x64-portable}  # not the preset's folder: a host build of it stays as it is
+if [ "$flavour" = debug ]; then
+    preset=linux-x64; pack=(--debug); version=$version-debug; build=${JOAN_RELEASE_BUILD:-build/linux-x64-portable-debug}
+fi
 static_runtime="-static-libstdc++ -static-libgcc"
-cmake --preset linux-x64-release -B "$build" -DJOAN_SDL3_SYSTEM=OFF -DJOAN_OPENAL_SYSTEM=OFF -DJOAN_FFMPEG_ROOT="$work/ffmpeg" \
+cmake --preset "$preset" -B "$build" -DJOAN_SDL3_SYSTEM=OFF -DJOAN_OPENAL_SYSTEM=OFF -DJOAN_FFMPEG_ROOT="$work/ffmpeg" \
     -DCMAKE_EXE_LINKER_FLAGS="$static_runtime" -DCMAKE_SHARED_LINKER_FLAGS="$static_runtime"
 cmake --build "$build" -j"$jobs"
-python3 "$root/tools/package_release.py" "$build" "$version" --appimage --max-glibc 2.28
+python3 "$root/tools/package_release.py" "$build" "$version" --appimage --max-glibc 2.28 "${pack[@]}"
