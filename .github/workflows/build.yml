@@ -60,7 +60,8 @@ jobs:
 
   windows:
     name: Windows x86-64 (MSVC)
-    runs-on: windows-latest
+    # Visual Studio 2022, as the release (release.yml)
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: ilammy/msvc-dev-cmd@v1
